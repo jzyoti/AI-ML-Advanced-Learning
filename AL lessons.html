@@ -113,6 +113,14 @@
     <section id="lesson-detail" aria-live="polite" hidden>
       <h2 id="detail-title"></h2>
       <p id="detail-description"></p>
+      <button id="complete-lesson" type="button">Mark as completed</button>
+      <p id="completion-status" role="status"></p>
+    </section>
+
+    <section class="intro" aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Your progress</h2>
+      <p id="progress-text">0 of 4 lessons completed</p>
+      <progress id="progress-bar" max="4" value="0" aria-label="Lesson completion progress"></progress>
     </section>
   </main>
 
@@ -163,11 +171,30 @@
     }
 
     let completedLessons = readCompletedLessons();
+    let activeLessonId = null;
+    const progressText = document.getElementById("progress-text");
+    const progressBar = document.getElementById("progress-bar");
+    const completeButton = document.getElementById("complete-lesson");
+    const completionStatus = document.getElementById("completion-status");
+
+    function updateProgress() {
+      progressText.textContent = `${completedLessons.length} of ${Object.keys(lessonContent).length} lessons completed`;
+      progressBar.value = completedLessons.length;
+    }
+
+    function updateCompletionButton() {
+      const isComplete = completedLessons.includes(activeLessonId);
+      completeButton.textContent = isComplete ? "Completed ✓" : "Mark as completed";
+      completeButton.disabled = isComplete;
+      completionStatus.textContent = isComplete ? "You have completed this lesson." : "";
+    }
 
     document.querySelectorAll("[data-lesson]").forEach((button) => {
       button.addEventListener("click", () => {
         const lesson = lessonContent[button.dataset.lesson];
         if (!lesson) return;
+        activeLessonId = button.dataset.lesson;
+        updateCompletionButton();
         title.textContent = lesson.title;
         description.textContent = lesson.description;
         detail.hidden = false;
@@ -175,8 +202,15 @@
       });
     });
 
-    // Keep a valid progress state ready for future lesson-completion features.
-    saveCompletedLessons(completedLessons);
+    completeButton.addEventListener("click", () => {
+      if (!activeLessonId || completedLessons.includes(activeLessonId)) return;
+      completedLessons = [...completedLessons, activeLessonId];
+      saveCompletedLessons(completedLessons);
+      updateProgress();
+      updateCompletionButton();
+    });
+
+    updateProgress();
   </script>
 </body>
 </html>
