@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beginner-friendly collection of AI and machine learning lessons.">
+  <title>AL Lessons | AI &amp; Machine Learning</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #5d687b;
+      --brand: #4f46e5;
+      --surface: #ffffff;
+      --page: #f4f6fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      line-height: 1.6;
+    }
+    header {
+      padding: 3.5rem 1.25rem;
+      color: white;
+      text-align: center;
+      background: linear-gradient(135deg, #312e81, #4f46e5 60%, #0ea5e9);
+    }
+    header h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 5vw, 3.25rem); }
+    header p { max-width: 650px; margin: 0 auto; color: #e0e7ff; }
+    main { width: min(1050px, 92%); margin: 2rem auto 4rem; }
+    .intro { margin-bottom: 1.5rem; }
+    .intro p { color: var(--muted); }
+    .lessons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .lesson {
+      padding: 1.35rem;
+      background: var(--surface);
+      border: 1px solid #e5e9f2;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgb(30 41 59 / 5%);
+    }
+    .lesson .number { color: var(--brand); font-weight: 750; font-size: .85rem; }
+    .lesson h3 { margin: .35rem 0; }
+    .lesson p { color: var(--muted); margin: 0 0 1rem; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: .65rem .9rem;
+      color: white;
+      background: var(--brand);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover { background: #3730a3; }
+    button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 3px; }
+    #lesson-detail {
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      background: #eef2ff;
+      border-left: 4px solid var(--brand);
+      border-radius: 10px;
+    }
+    #lesson-detail[hidden] { display: none; }
+    footer { padding: 1.25rem; text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AL Lessons</h1>
+    <p>Build your understanding of artificial intelligence and machine learning, one lesson at a time.</p>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="course-heading">
+      <h2 id="course-heading">Start learning</h2>
+      <p>Explore these beginner-friendly topics. Select a lesson to see its learning goals.</p>
+    </section>
+
+    <section class="lessons" aria-label="Available lessons">
+      <article class="lesson">
+        <span class="number">LESSON 01</span>
+        <h3>What is AI?</h3>
+        <p>Understand artificial intelligence and how it is used in everyday life.</p>
+        <button type="button" data-lesson="ai">View lesson</button>
+      </article>
+      <article class="lesson">
+        <span class="number">LESSON 02</span>
+        <h3>Machine Learning Basics</h3>
+        <p>Learn how computers find patterns in data and make predictions.</p>
+        <button type="button" data-lesson="ml">View lesson</button>
+      </article>
+      <article class="lesson">
+        <span class="number">LESSON 03</span>
+        <h3>Neural Networks</h3>
+        <p>Discover the basic idea behind layers, nodes, and neural networks.</p>
+        <button type="button" data-lesson="nn">View lesson</button>
+      </article>
+      <article class="lesson">
+        <span class="number">LESSON 04</span>
+        <h3>Responsible AI</h3>
+        <p>Explore fairness, privacy, transparency, and human oversight.</p>
+        <button type="button" data-lesson="responsible">View lesson</button>
+      </article>
+    </section>
+
+    <section id="lesson-detail" aria-live="polite" hidden>
+      <h2 id="detail-title"></h2>
+      <p id="detail-description"></p>
+    </section>
+  </main>
+
+  <footer>Keep learning, keep experimenting.</footer>
+
+  <script>
+    const lessonContent = {
+      ai: {
+        title: "What is AI?",
+        description: "Artificial intelligence (AI) is a field of computing focused on systems that perform tasks commonly associated with human intelligence, such as understanding language, recognizing images, and solving problems. Learning goal: identify examples of AI and describe the task each system performs."
+      },
+      ml: {
+        title: "Machine Learning Basics",
+        description: "Machine learning is a branch of AI in which a model learns patterns from examples or data. Learning goal: explain the difference between training data, a model, and a prediction."
+      },
+      nn: {
+        title: "Neural Networks",
+        description: "Neural networks are machine-learning models made of connected processing units arranged in layers. Learning goal: describe how information moves through input, hidden, and output layers."
+      },
+      responsible: {
+        title: "Responsible AI",
+        description: "Responsible AI considers how systems affect people. Important topics include reducing bias, protecting privacy, explaining limitations, testing carefully, and keeping meaningful human oversight. Learning goal: name two risks and one way to reduce each."
+      }
+    };
+
+    const detail = document.getElementById("lesson-detail");
+    const title = document.getElementById("detail-title");
+    const description = document.getElementById("detail-description");
+
+    document.querySelectorAll("[data-lesson]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const lesson = lessonContent[button.dataset.lesson];
+        if (!lesson) return;
+        title.textContent = lesson.title;
+        description.textContent = lesson.description;
+        detail.hidden = false;
+        detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  </script>
+</body>
+</html>
