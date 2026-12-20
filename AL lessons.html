@@ -142,6 +142,28 @@
     const title = document.getElementById("detail-title");
     const description = document.getElementById("detail-description");
 
+    // Progress is optional: the lessons still work when storage is blocked.
+    function readCompletedLessons() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("alCompleted") || "[]");
+        return Array.isArray(saved)
+          ? saved.filter((id) => Object.prototype.hasOwnProperty.call(lessonContent, id))
+          : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCompletedLessons(ids) {
+      try {
+        localStorage.setItem("alCompleted", JSON.stringify(ids));
+      } catch {
+        // Private browsing or browser settings may disable local storage.
+      }
+    }
+
+    let completedLessons = readCompletedLessons();
+
     document.querySelectorAll("[data-lesson]").forEach((button) => {
       button.addEventListener("click", () => {
         const lesson = lessonContent[button.dataset.lesson];
@@ -152,6 +174,9 @@
         detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     });
+
+    // Keep a valid progress state ready for future lesson-completion features.
+    saveCompletedLessons(completedLessons);
   </script>
 </body>
 </html>
